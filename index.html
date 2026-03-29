@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Batuhan | System Simulation</title>
+    <style>
+        /* Tam ekran ve siyah arka plan */
+        body, html {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        #terminal-wrapper {
+            padding: 50px; /* Kenarlardan biraz boşluk */
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Senin metnin için büyük punto */
+        #main-text {
+            font-size: 26px; 
+            font-weight: bold;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            margin-bottom: 30px;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Akan kodlar için yeşil punto */
+        #glitch-flow {
+            font-size: 18px;
+            color: #15ff00; 
+            opacity: 0.6;
+            line-height: 1.4;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 12px;
+            height: 28px;
+            background: #fff;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* CRT Monitör Efekti (İsteğe bağlı, havayı çok değiştirir) */
+        body::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 10;
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal-wrapper">
+        <div id="main-text"></div>
+        <div id="glitch-flow"></div>
+    </div>
+
+    <script>
+        // Senin metnin - Etiketlerden arındırılmış hali
+        const myText = "Merhaba!\n\nBen Batuhan.\n\nSen de eğer farklı kafalardaysan ve simülasyondan çıkmak istiyorsan hoş geldin.\n\nBu kanal pek çok konuda hizmet vermek üzere açılmıştır.\n\nYayınlar PC ve IRL olmak üzere yurt içi ve dışından devam edecektir.\n\n[BAĞLANTI KARARLI - SİSTEM ÇIKTI VERİSİ BAŞLATILIYOR...]";
+        
+        const mainDisplay = document.getElementById('main-text');
+        const flowDisplay = document.getElementById('glitch-flow');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < myText.length) {
+                mainDisplay.innerHTML = myText.slice(0, i) + '<span class="cursor"></span>';
+                i++;
+                setTimeout(typeWriter, 45); // Yazma hızı
+            } else {
+                mainDisplay.innerHTML = myText; // Metin bittiğinde imleci kaldırabilirsin
+                startGlitchLoop();
+            }
+        }
+
+        // Arka plandaki "önemli bir şey oluyormuş" hissi veren kodlar
+        const codes = [
+            "DECRYPTING_SERVER_SIDE_TOKEN...",
+            "BYPASSING_SIMULATION_CORE_v7.4",
+            "CONNECTING_TO_GLOBAL_PROXY: [OK]",
+            "FATAL_ERROR: REALITY_CHECK_FAILED",
+            "SCANNING_FOR_ANOMALIES...",
+            "ENCRYPTING_USER_DATA_0x0021",
+            "REMOTE_ACCESS_GRANTED: PORT_443",
+            "INITIALIZING_IRL_STREAM_PROTOCOL",
+            "LOGGING: Connection stabilized from Batuhan's Node",
+            "ALERT: Simulation breach in progress..."
+        ];
+
+        function startGlitchLoop() {
+            setInterval(() => {
+                const p = document.createElement('div');
+                p.textContent = ">> " + codes[Math.floor(Math.random() * codes.length)];
+                flowDisplay.prepend(p); // Yeni kodlar üstte görünsün
+
+                if (flowDisplay.childNodes.length > 15) {
+                    flowDisplay.removeChild(flowDisplay.lastChild);
+                }
+            }, 250); // Akış hızı
+        }
+
+        typeWriter();
+    </script>
+</body>
+</html>
